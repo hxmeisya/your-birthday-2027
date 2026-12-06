@@ -1,0 +1,1026 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>choose your happiness ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(135deg, #fbd5e0, #f8e2ed, #eee1fa);
+  color: #bd849f;
+  padding: 35px 18px 50px;
+  overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+.floating {
+  position: fixed;
+  pointer-events: none;
+  color: palevioletred;
+  opacity: .75;
+  animation: float 4s ease-in-out infinite;
+  z-index: 0;
+}
+
+.f1 {top: 8%; left: 8%; font-size: 30px;}
+.f2 {top: 18%; right: 10%; font-size: 25px; animation-delay: 1s;}
+.f3 {bottom: 12%; left: 10%; font-size: 35px; animation-delay: 2s;}
+.f4 {bottom: 15%; right: 8%; font-size: 30px; animation-delay: 1.5s;}
+
+@keyframes float {
+  0%,100% {transform: translateY(0) rotate(-8deg);}
+  50% {transform: translateY(-13px) rotate(8deg);}
+}
+
+/* MAIN */
+
+.wrapper {
+  max-width: 760px;
+  margin: auto;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  animation: appear .8s ease;
+}
+
+@keyframes appear {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.top-label {
+  display: inline-block;
+  padding: 7px 17px;
+  background: #fff0f5;
+  border-radius: 30px;
+  color: #d889a7;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+h1 {
+  color: #c77d9d;
+  font-size: clamp(27px, 6vw, 39px);
+  font-weight: 900;
+  margin: 15px 0 7px;
+}
+
+.subtitle {
+  font-family: 'Quicksand', sans-serif;
+  color: #ad91a2;
+  font-size: 13px;
+  line-height: 1.9;
+  margin-bottom: 30px;
+}
+
+/* CARD GRID */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 17px;
+  max-width: 620px;
+  margin: auto;
+}
+
+.surprise-card {
+  position: relative;
+  min-height: 215px;
+  border: 2px solid white;
+  border-radius: 25px;
+  background: rgba(255,255,255,.88);
+  padding: 22px 14px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(183,117,151,.12);
+  transition: .25s;
+  font-family: 'Nunito', sans-serif;
+  color: inherit;
+}
+
+.surprise-card:hover {
+  transform: translateY(-7px) rotate(-1deg);
+  box-shadow: 0 14px 25px rgba(183,117,151,.2);
+}
+
+.surprise-card:active {
+  transform: scale(.97);
+}
+
+.card-number {
+  position: absolute;
+  top: 12px;
+  left: 15px;
+  color: #d8b6c7;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.card-icon {
+  width: 80px;
+  height: 80px;
+  margin: 12px auto 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+  font-size: 39px;
+  animation: bounce 3s ease-in-out infinite;
+}
+
+.card-1 .card-icon {background: #fce5ee;}
+.card-2 .card-icon {background: #f1e8fa;}
+.card-3 .card-icon {background: #fff0e7;}
+.card-4 .card-icon {background: #fdebf0;}
+
+@keyframes bounce {
+  0%,100% {transform: translateY(0);}
+  50% {transform: translateY(-5px);}
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 900;
+  color: #c77d9d;
+  margin-bottom: 5px;
+}
+
+.card-desc {
+  font-family: 'Quicksand', sans-serif;
+  color: #b9a0ae;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.card-bottom {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 5px 13px;
+  border-radius: 20px;
+  background: #fff1f5;
+  color: #d58ca8;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+/* FOOTER */
+
+.footer {
+  margin-top: 28px;
+  color: #bd9eaf;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* MODAL */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(177,124,151,.45);
+  backdrop-filter: blur(7px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  opacity: 0;
+  visibility: hidden;
+  transition: .3s;
+}
+
+.modal.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-box {
+  background: #fffafd;
+  border: 3px solid white;
+  border-radius: 28px;
+  width: 100%;
+  max-width: 420px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 28px 23px;
+  position: relative;
+  text-align: center;
+  transform: scale(.85);
+  transition: .3s;
+  box-shadow: 0 15px 40px rgba(120,70,100,.2);
+}
+
+.modal.show .modal-box {
+  transform: scale(1);
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  border: none;
+  background: #fff0f5;
+  color: #d58ca8;
+  border-radius: 50%;
+  width: 31px;
+  height: 31px;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.modal-emoji {
+  font-size: 45px;
+  margin-bottom: 8px;
+}
+
+.modal h2 {
+  color: #cb83a1;
+  font-size: 24px;
+  margin: 5px 0;
+  font-weight: 900;
+}
+
+.modal-subtitle {
+  font-family: 'Quicksand', sans-serif;
+  color: #b9a0ae;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* LETTER */
+
+.letter {
+  background: #fff1f5;
+  border: 1px dashed #e9b6ca;
+  border-radius: 18px;
+  padding: 22px 17px;
+  margin-top: 18px;
+  text-align: left;
+  color: #ad8196;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.letter strong {
+  color: #cb83a1;
+}
+
+/* MINI GAME */
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+  margin: 20px 0 12px;
+}
+
+.game-card {
+  height: 65px;
+  border: 2px solid #f5d8e4;
+  border-radius: 15px;
+  background: #fff0f5;
+  font-size: 24px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.game-card:hover {
+  background: #fce1ec;
+}
+
+.game-card.matched {
+  background: #f1e8fa;
+  border-color: #ddc9ec;
+  cursor: default;
+}
+
+.game-status {
+  color: #c58aa4;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* REASONS */
+
+.reason-list {
+  display: grid;
+  gap: 9px;
+  margin: 18px 0;
+}
+
+.reason-item {
+  background: #fff0f5;
+  padding: 12px;
+  border-radius: 14px;
+  text-align: left;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 12px;
+  color: #b7809a;
+  animation: appear .3s ease;
+}
+
+.reason-item span {
+  margin-right: 7px;
+}
+
+/* BUTTONS */
+
+.action-btn {
+  border: none;
+  border-radius: 25px;
+  padding: 12px 22px;
+  background: #efa9c3;
+  color: white;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #d78da9;
+  transition: .2s;
+  margin-top: 12px;
+}
+
+.action-btn:hover {
+  background: #e995b5;
+  transform: translateY(-2px);
+}
+
+/* GIFT */
+
+.gift {
+  font-size: 85px;
+  display: inline-block;
+  cursor: pointer;
+  margin: 15px 0;
+  animation: bounce 2s infinite;
+  transition: .3s;
+}
+
+.gift.opened {
+  transform: rotate(10deg) scale(1.15);
+  animation: none;
+}
+
+.gift-message {
+  display: none;
+  background: #fff0f5;
+  border-radius: 18px;
+  padding: 18px;
+  color: #b7809a;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 13px;
+  line-height: 2;
+  animation: appear .5s ease;
+}
+
+.gift-message.show {
+  display: block;
+}
+
+
+/* MUSIC CONTROL */
+.music-button {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 20;
+  border: 2px solid white;
+  border-radius: 25px;
+  padding: 11px 16px;
+  background: #fff0f5;
+  color: #c77d9d;
+  font-family: 'Nunito', sans-serif;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(183,117,151,.15);
+  transition: .2s;
+}
+.music-button:hover {
+  background: #ffe4ec;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 480px) {
+  body {padding-top: 28px;}
+  .card-grid {gap: 12px;}
+  .surprise-card {
+    min-height: 195px;
+    padding: 18px 9px;
+  }
+  .card-icon {
+    width: 70px;
+    height: 70px;
+    font-size: 34px;
+  }
+  .card-title {font-size: 14px;}
+  .card-desc {font-size: 9px;}
+  .modal-box {padding: 27px 17px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="music/Can't Help Falling In Love - Elvis Presley.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicButton" class="music-button" type="button" onclick="toggleMusic()" aria-label="Putar atau jeda musik">
+  ♫ Play Music
+</button>
+
+<div class="floating f1">✧</div>
+<div class="floating f2">♡</div>
+<div class="floating f3">୨୧</div>
+<div class="floating f4">✦</div>
+
+<main class="wrapper">
+
+  <div class="top-label">YOUR LITTLE WORLD ♡</div>
+
+  <h1>choose your happiness!</h1>
+
+  <p class="subtitle">
+    i've prepared some little things for you...<br>
+    take your time and open whichever you like ♡
+  </p>
+
+  <div class="card-grid">
+
+    <!-- CARD 1 -->
+
+    <button class="surprise-card card-1"
+      onclick="openModal('letter')">
+
+      <span class="card-number">NO. 01</span>
+
+      <div class="card-icon">💌</div>
+
+      <div class="card-title">A Little Letter</div>
+
+      <div class="card-desc">
+        a tiny letter filled with<br>lots of love
+      </div>
+
+      <span class="card-bottom">open me ♡</span>
+    </button>
+
+    <!-- CARD 2 -->
+
+    <button class="surprise-card card-2"
+      onclick="openModal('game')">
+
+      <span class="card-number">NO. 02</span>
+
+      <div class="card-icon">🎮</div>
+
+      <div class="card-title">Play With Me!</div>
+
+      <div class="card-desc">
+        let's play a little game<br>together!
+      </div>
+
+      <span class="card-bottom">let's play! ✧</span>
+    </button>
+
+    <!-- CARD 3 -->
+
+    <button class="surprise-card card-3"
+      onclick="openModal('reasons')">
+
+      <span class="card-number">NO. 03</span>
+
+      <div class="card-icon">🧸</div>
+
+      <div class="card-title">Little Reasons</div>
+
+      <div class="card-desc">
+        little things that make<br>you so special
+      </div>
+
+      <span class="card-bottom">discover ♡</span>
+    </button>
+
+    <!-- CARD 4 -->
+
+    <button class="surprise-card card-4"
+      onclick="openModal('gift')">
+
+      <span class="card-number">NO. 04</span>
+
+      <div class="card-icon">🎁</div>
+
+      <div class="card-title">A Special Surprise</div>
+
+      <div class="card-desc">
+        one last little thing<br>just for you
+      </div>
+
+      <span class="card-bottom">unwrap it! ♡</span>
+    </button>
+
+  </div>
+
+  <div class="footer">
+    MADE WITH LOVE, FROM SASYA ୨୧
+  </div>
+
+</main>
+
+
+<!-- MODAL -->
+
+<div class="modal" id="modal" onclick="outsideClose(event)">
+
+  <div class="modal-box">
+
+    <button class="close" onclick="closeModal()">×</button>
+
+    <!-- LETTER -->
+
+    <section id="letter" class="content" hidden>
+
+      <div class="modal-emoji">💌</div>
+
+      <h2>a little letter</h2>
+
+      <p class="modal-subtitle">
+        a letter that comes straight from my heart ♡
+      </p>
+
+      <div class="letter">
+
+        <strong>to my favorite person,</strong>
+
+        <br><br>
+
+        happy birthday, sweetheart! ♡
+
+        <br><br>
+
+        i wish i could be there beside you today,
+        celebrating your special day and seeing
+        that pretty smile of yours.
+
+        <br><br>
+
+        even though we're miles apart,
+        i hope you can feel how much love
+        i'm sending your way.
+
+        <br><br>
+
+        thank you for being you.
+        thank you for making my days
+        a little brighter.
+
+        <br><br>
+
+        i hope this new chapter brings you
+        all the good things you deserve.
+
+        <br><br>
+
+        hope you keep growing into the best
+        version of yourself. may whatever you
+        are chasing get closer, and may you
+        always be surrounded by people who got
+        your back. you deserve all the good stuff.
+
+        <br><br>
+
+        hope when life gets heavy, it gets
+        lighter with time. life can be tough
+        sometimes, but i hope you always find
+        the strength and space to heal, breathe,
+        and get your stuff back together. you are
+        stronger than you think, sayang.
+
+        <br><br>
+        
+        may Allah always bless you with health,
+        happiness, and a good path. i will be the
+        one who is always proud of your achievements,
+        no matter what ^-^
+
+        <br><br>
+
+        <strong>with lots of love,</strong><br>
+        your sunshine, sasya ♡
+
+      </div>
+
+    </section>
+
+
+    <!-- MINI GAME -->
+
+    <section id="game" class="content" hidden>
+
+      <div class="modal-emoji">🎮</div>
+
+      <h2>find the matching hearts!</h2>
+
+      <p class="modal-subtitle">
+        find all 4 matching pairs to unlock<br>
+        a little message from me ♡
+      </p>
+
+      <div class="game-grid" id="gameGrid"></div>
+
+      <div class="game-status" id="gameStatus">
+        matched: 0 / 4
+      </div>
+
+      <div id="gameWin" hidden>
+
+        <div style="font-size:35px;margin-top:15px;">
+          🥳💗
+        </div>
+
+        <h2>you did it!</h2>
+
+        <p class="modal-subtitle">
+          yayyy! you're my favorite player<br>
+          and my favorite person too ♡
+        </p>
+
+      </div>
+
+      <button class="action-btn" onclick="startGame()">
+        play again ↻
+      </button>
+
+    </section>
+
+
+    <!-- REASONS -->
+
+    <section id="reasons" class="content" hidden>
+
+      <div class="modal-emoji">🧸</div>
+
+      <h2>little reasons</h2>
+
+      <p class="modal-subtitle">
+        ten little reasons why you're special to me ♡
+      </p>
+
+      <div class="reason-list" id="reasonList">
+
+        <div class="reason-item">
+          <span>♡</span> because you're you.
+        </div>
+
+        <div class="reason-item">
+          <span>♡</span> because your presence makes me happy.
+        </div>
+
+        <div class="reason-item">
+          <span>♡</span> because you make ordinary days special.
+        </div>
+
+        <div class="reason-item">
+          <span>♡</span> because i love hearing your stories.
+        </div>
+
+        <div class="reason-item">
+          <span>♡</span> because you have your own little ways of making me smile.
+        </div>
+
+        <div class="reason-item">
+          <span>♡</span> because i can be myself around you.
+        </div>
+
+        <div class="reason-item">
+          <span>♡</span> because you make me feel lucky.
+        </div>
+
+        <div class="reason-item">
+          <span>♡</span> because even the little things about you matter to me.
+        </div>
+
+        <div class="reason-item">
+          <span>♡</span> because you're someone i want to keep cheering for.
+        </div>
+
+        <div class="reason-item">
+          <span>♡</span> simply because you're my favorite person.
+        </div>
+
+      </div>
+
+      <p class="modal-subtitle">
+        and honestly... i could write a thousand more ♡
+      </p>
+
+    </section>
+
+
+    <!-- GIFT -->
+
+    <section id="gift" class="content" hidden>
+
+      <div class="modal-emoji">🎀</div>
+
+      <h2>one last surprise!</h2>
+
+      <p class="modal-subtitle">
+        there's something waiting inside<br>
+        this little gift... ♡
+      </p>
+
+      <div class="gift" id="giftBox"
+        onclick="openGift()">
+        🎁
+      </div>
+
+      <p class="modal-subtitle">
+        tap the gift to unwrap it!
+      </p>
+
+      <div class="gift-message" id="giftMessage">
+
+        <div style="font-size:35px;">💗</div>
+
+        <strong>AND THAT'S A WRAP! 🎀</strong>
+
+<br><br>
+
+another candle, another chapter,
+and another year of being YOU!
+
+<br><br>
+
+may this year surprise you
+in the sweetest ways,
+bring you unexpected happiness,
+and give you countless reasons
+to celebrate yourself.
+
+<br><br>
+
+now go make this year
+as wonderful as you are!
+
+<br><br>
+
+<strong>HAPPY BIRTHDAY, ONCE AGAIN! ♡</strong>
+
+<br>
+<small>your birthday star deserves the whole universe.</small>
+
+      </div>
+
+    </section>
+
+  </div>
+</div>
+
+
+<script>
+
+/* MODAL */
+
+function openModal(id) {
+
+  document.querySelectorAll('.content').forEach(section => {
+    section.hidden = true;
+  });
+
+  document.getElementById(id).hidden = false;
+
+  document.getElementById('modal').classList.add('show');
+
+  if (id === 'game' && !gameStarted) {
+    startGame();
+  }
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+}
+
+function outsideClose(event) {
+  if (event.target.id === 'modal') {
+    closeModal();
+  }
+}
+
+
+/* MINI GAME */
+
+const symbols = ['💗', '🌷', '🎀', '⭐'];
+
+let gameCards = [];
+let firstCard = null;
+let secondCard = null;
+let lockBoard = false;
+let matched = 0;
+let gameStarted = false;
+
+function startGame() {
+
+  gameStarted = true;
+  matched = 0;
+  firstCard = null;
+  secondCard = null;
+  lockBoard = false;
+
+  gameCards = [...symbols, ...symbols]
+    .sort(() => Math.random() - 0.5);
+
+  const grid = document.getElementById('gameGrid');
+
+  grid.innerHTML = '';
+
+  document.getElementById('gameWin').hidden = true;
+
+  document.getElementById('gameStatus').innerText =
+    'matched: 0 / 4';
+
+  gameCards.forEach((symbol, index) => {
+
+    const button = document.createElement('button');
+
+    button.className = 'game-card';
+    button.innerText = '?';
+
+    button.onclick = () => flipCard(button, symbol);
+
+    grid.appendChild(button);
+
+  });
+}
+
+function flipCard(button, symbol) {
+
+  if (
+    lockBoard ||
+    button.classList.contains('matched') ||
+    button === firstCard
+  ) return;
+
+  button.innerText = symbol;
+
+  if (!firstCard) {
+    firstCard = button;
+    return;
+  }
+
+  secondCard = button;
+  lockBoard = true;
+
+  if (firstCard.innerText === secondCard.innerText) {
+
+    firstCard.classList.add('matched');
+    secondCard.classList.add('matched');
+
+    matched++;
+
+    document.getElementById('gameStatus').innerText =
+      `matched: ${matched} / 4`;
+
+    resetTurn();
+
+    if (matched === 4) {
+      document.getElementById('gameWin').hidden = false;
+      document.getElementById('gameStatus').innerText =
+        'all hearts found! ♡';
+    }
+
+  } else {
+
+    setTimeout(() => {
+
+      firstCard.innerText = '?';
+      secondCard.innerText = '?';
+
+      resetTurn();
+
+    }, 750);
+
+  }
+}
+
+function resetTurn() {
+  firstCard = null;
+  secondCard = null;
+  lockBoard = false;
+}
+
+
+/* GIFT */
+
+function openGift() {
+
+  document.getElementById('giftBox')
+    .classList.add('opened');
+
+  document.getElementById('giftBox')
+    .innerText = '💝';
+
+  document.getElementById('giftMessage')
+    .classList.add('show');
+
+}
+
+
+/* KEYBOARD ESCAPE */
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    closeModal();
+  }
+});
+
+
+
+/* BACKGROUND MUSIC */
+const music = document.getElementById('bgMusic');
+const musicButton = document.getElementById('musicButton');
+
+function updateMusicButton() {
+  musicButton.textContent = music.paused ? '♫ Play Music' : '♫ Pause Music';
+}
+
+// Pulihkan posisi lagu dari halaman index.html.
+function restoreMusic() {
+  const savedTime = sessionStorage.getItem('musicTime');
+  const wasPlaying = sessionStorage.getItem('musicPlaying');
+
+  if (savedTime !== null) {
+    const restorePosition = () => {
+      const position = Number(savedTime);
+      if (Number.isFinite(position) && position >= 0 && Number.isFinite(music.duration)) {
+        music.currentTime = Math.min(position, Math.max(0, music.duration - 0.25));
+      }
+    };
+
+    if (music.readyState >= 1) {
+      restorePosition();
+    } else {
+      music.addEventListener('loadedmetadata', restorePosition, { once: true });
+    }
+  }
+
+  if (wasPlaying === 'true') {
+    music.play()
+      .then(updateMusicButton)
+      .catch(() => {
+        // Browser mungkin meminta pengguna menekan tombol Play Music.
+        updateMusicButton();
+      });
+  } else {
+    updateMusicButton();
+  }
+}
+
+function toggleMusic() {
+  if (music.paused) {
+    music.play()
+      .then(() => {
+        sessionStorage.setItem('musicPlaying', 'true');
+        updateMusicButton();
+      })
+      .catch(() => {
+        updateMusicButton();
+      });
+  } else {
+    music.pause();
+    sessionStorage.setItem('musicPlaying', 'false');
+    updateMusicButton();
+  }
+}
+
+// Simpan posisi secara berkala selama lagu diputar.
+music.addEventListener('timeupdate', () => {
+  sessionStorage.setItem('musicTime', String(music.currentTime));
+});
+
+music.addEventListener('play', updateMusicButton);
+music.addEventListener('pause', updateMusicButton);
+
+restoreMusic();
+
+</script>
+
+</body>
+</html>

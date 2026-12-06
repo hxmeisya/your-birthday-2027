@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>a secret for you ♡</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 25px 15px;
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #fbd5e0, #f8e2ed, #eee1fa);
+      overflow: hidden;
+    }
+
+    /* Floating decorations */
+
+    .floating {
+      position: fixed;
+      pointer-events: none;
+      color: palevioletred;
+      opacity: 0.8;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .f1 { top: 9%; left: 12%; font-size: 32px; }
+    .f2 { top: 18%; right: 14%; font-size: 26px; animation-delay: 1s; }
+    .f3 { bottom: 13%; left: 15%; font-size: 35px; animation-delay: 2s; }
+    .f4 { bottom: 17%; right: 12%; font-size: 28px; animation-delay: 1.5s; }
+    .f5 { top: 50%; left: 5%; font-size: 20px; animation-delay: 2.5s; }
+    .f6 { top: 55%; right: 5%; font-size: 22px; animation-delay: 0.5s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-8deg); }
+      50% { transform: translateY(-15px) rotate(8deg); }
+    }
+
+    /* Main card */
+
+    .container {
+      width: 100%;
+      max-width: 390px;
+      padding: 30px 28px 24px;
+      text-align: center;
+      background: rgba(255,255,255,0.91);
+      border: 2px solid white;
+      border-radius: 30px;
+      box-shadow: 0 15px 45px rgba(180,115,151,0.18);
+      position: relative;
+      animation: appear 0.8s ease;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.94);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Intro */
+
+    .envelope {
+      font-size: 35px;
+      display: inline-block;
+      animation: bounce 2s infinite;
+      margin-bottom: 5px;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-7px) rotate(5deg); }
+    }
+
+    .top-label {
+      display: inline-block;
+      padding: 6px 15px;
+      border-radius: 30px;
+      background: #fff0f5;
+      color: #d889a7;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    h1 {
+      color: #c77d9d;
+      font-size: 27px;
+      font-weight: 900;
+      margin: 12px 0 5px;
+    }
+
+    .subtitle {
+      font-family: 'Quicksand', sans-serif;
+      color: #b99aaa;
+      font-size: 12px;
+      line-height: 1.8;
+      margin: 0 0 18px;
+    }
+
+    .subtitle span {
+      color: #e38cab;
+      font-weight: 700;
+    }
+
+    /* GIF */
+
+    .image-frame {
+      background: #fff2f6;
+      border: 5px solid white;
+      border-radius: 20px;
+      padding: 5px;
+      box-shadow: 0 5px 15px rgba(205,143,169,0.15);
+      margin-bottom: 19px;
+      position: relative;
+    }
+
+    .main-img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+    }
+
+    .image-caption {
+      position: absolute;
+      right: -10px;
+      top: -13px;
+      background: #f6c3d5;
+      color: white;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 6px 11px;
+      border-radius: 20px;
+      transform: rotate(7deg);
+    }
+
+    /* PIN */
+
+    .pin-title {
+      color: #b78ca2;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .pin-display {
+      min-height: 43px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 13px;
+      margin: 8px 0 17px;
+      color: #e99bb7;
+      font-size: 19px;
+    }
+
+    .pin-display span {
+      transition: 0.2s;
+    }
+
+    .pin-display .filled {
+      color: #e47fa5;
+      transform: scale(1.2);
+    }
+
+    /* Keypad */
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .keypad button {
+      height: 48px;
+      border: none;
+      border-radius: 15px;
+      background: #fff1e9;
+      color: #bd8995;
+      font-family: 'Nunito', sans-serif;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #f2d8cf;
+      transition: 0.15s;
+    }
+
+    .keypad button:hover {
+      background: #ffe4e8;
+      transform: translateY(-2px);
+    }
+
+    .keypad button:active {
+      transform: translateY(3px);
+      box-shadow: none;
+    }
+
+    .keypad .delete {
+      background: #f1e9fa;
+      color: #a68abf;
+      box-shadow: 0 4px 0 #e1d3ef;
+    }
+
+    .keypad .submit {
+      background: #efa9c3;
+      color: white;
+      box-shadow: 0 4px 0 #d78da9;
+    }
+
+    .keypad .submit:hover {
+      background: #e995b5;
+    }
+
+    /* Messages */
+
+    .message {
+      min-height: 22px;
+      color: #df819e;
+      font-size: 12px;
+      font-weight: 800;
+      margin: 13px 0 3px;
+    }
+
+    .footer {
+      color: #c6a9b9;
+      font-size: 10px;
+      margin-top: 12px;
+      letter-spacing: 1.5px;
+    }
+
+    .shake {
+      animation: shake 0.35s;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      75% { transform: translateX(7px); }
+    }
+
+    /* Success overlay */
+
+    .success-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(190,139,165,0.45);
+      backdrop-filter: blur(7px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 10;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.4s;
+    }
+
+    .success-overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .success-card {
+      background: #fffafd;
+      border: 3px solid white;
+      border-radius: 28px;
+      padding: 35px 25px;
+      max-width: 320px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(120,70,100,0.2);
+      transform: scale(0.8);
+      transition: 0.4s;
+    }
+
+    .success-overlay.show .success-card {
+      transform: scale(1);
+    }
+
+    .success-icon {
+      font-size: 55px;
+      animation: bounce 1.5s infinite;
+    }
+
+    .success-card h2 {
+      color: #d783a5;
+      font-size: 24px;
+      margin: 12px 0 8px;
+    }
+
+    .success-card p {
+      color: #b99aaa;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .continue-btn {
+      border: none;
+      background: #efa9c3;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 25px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      cursor: pointer;
+      margin-top: 10px;
+      box-shadow: 0 4px 0 #d78da9;
+    }
+
+    .continue-btn:hover {
+      background: #e995b5;
+    }
+
+    @media (max-width: 420px) {
+      .container {
+        padding: 25px 20px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .main-img {
+        height: 135px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Background decorations -->
+  <div class="floating f1">✧</div>
+  <div class="floating f2">♡</div>
+  <div class="floating f3">୨୧</div>
+  <div class="floating f4">✦</div>
+  <div class="floating f5">⋆</div>
+  <div class="floating f6">♡</div>
+
+  <!-- Login card -->
+  <div class="container" id="loginCard">
+
+    <div class="envelope">💌</div>
+
+    <div class="top-label">
+      A LITTLE SECRET FOR YOU
+    </div>
+
+    <h1>psst... sweetheart!</h1>
+
+    <p class="subtitle">
+      someone has prepared a little surprise<br>
+      <span>especially for you ♡</span>
+    </p>
+
+    <div class="image-frame">
+      <span class="image-caption">for u! ♡</span>
+      <img
+        src="img/birthday1.gif"
+        alt="cute birthday gif"
+        class="main-img"
+      >
+    </div>
+
+    <div class="pin-title">
+      ✧ ENTER YOUR SECRET CODE ✧
+    </div>
+
+    <div class="pin-display" id="pinDisplay">
+      <span>♡</span>
+      <span>♡</span>
+      <span>♡</span>
+      <span>♡</span>
+      <span>♡</span>
+      <span>♡</span>
+    </div>
+
+    <div class="keypad">
+      <button onclick="inputPin('1')">1</button>
+      <button onclick="inputPin('2')">2</button>
+      <button onclick="inputPin('3')">3</button>
+
+      <button onclick="inputPin('4')">4</button>
+      <button onclick="inputPin('5')">5</button>
+      <button onclick="inputPin('6')">6</button>
+
+      <button onclick="inputPin('7')">7</button>
+      <button onclick="inputPin('8')">8</button>
+      <button onclick="inputPin('9')">9</button>
+
+      <button class="delete" onclick="clearPin()">⌫</button>
+      <button onclick="inputPin('0')">0</button>
+      <button class="submit" onclick="submitPin()">OK ♡</button>
+    </div>
+
+    <p id="message" class="message"></p>
+
+    <div class="footer">
+      MADE WITH LOVE, FROM SASYA ୨୧
+    </div>
+
+  </div>
+
+  <!-- Success popup -->
+  <div class="success-overlay" id="successOverlay">
+    <div class="success-card">
+
+      <div class="success-icon">🎀</div>
+
+      <h2>YAYYYY!</h2>
+
+      <p>
+        you found the secret, sweetheart! ♡<br>
+        there's something waiting for you...
+        <br><br>
+        are you ready?
+      </p>
+
+      <button class="continue-btn" onclick="goNext()">
+        open your surprise ♡
+      </button>
+
+    </div>
+  </div>
+
+  <script>
+    let pin = "";
+    const correctPin = "060206";
+
+function inputPin(num) {
+  if (pin.length < 6) {
+    pin += num;
+    updateDisplay();
+  }
+}
+
+    function clearPin() {
+      pin = pin.slice(0, -1);
+      updateDisplay();
+    }
+
+    function updateDisplay() {
+      const display = document.getElementById("pinDisplay");
+
+      display.innerHTML = "";
+
+      for (let i = 0; i < 6; i++) {
+        const heart = document.createElement("span");
+
+        heart.innerText = i < pin.length ? "♥" : "♡";
+
+        if (i < pin.length) {
+          heart.classList.add("filled");
+        }
+
+        display.appendChild(heart);
+      }
+
+      document.getElementById("message").innerText = "";
+    }
+
+    function submitPin() {
+      const card = document.getElementById("loginCard");
+      const message = document.getElementById("message");
+
+      if (pin === correctPin) {
+
+        document.getElementById("successOverlay")
+          .classList.add("show");
+
+      } else {
+
+        message.innerText = "oopsie! wrong code, bubba >_<";
+
+        card.classList.remove("shake");
+        void card.offsetWidth;
+        card.classList.add("shake");
+
+        pin = "";
+
+        setTimeout(updateDisplay, 700);
+      }
+    }
+
+
+function goNext() {
+  window.location.href = "pilih-card.html";
+}
+  </script>
+
+</body>
+</html>
